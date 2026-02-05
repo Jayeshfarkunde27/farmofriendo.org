@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>front page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Welcome..</h2>
+  <div>
+<select id="language-select">
+  <option value="en">English</option>
+  <option value="hi">हिंदी (Hindi)</option>
+  <option value="mr">मराठी (Marathi)</option>
+  <option value="gu">ગુજરાતી (Gujarati)</option>
+  <option value="te">తెలుగు (Telugu)</option>
+   <option value="ur"> اردو(urdu)</option>
+  <option value="fr">Français (French)</option>
+</select>
+
+<h1 id="title"></h1>
+<p id="description"></p>
+
+<script>
+  const translations = {
+    en: { 
+      title: 'Hello', 
+      description: 'Welcome to site.' 
+    },
+    hi: { 
+      title: 'नमस्ते', 
+      description: 'साइट पर आपका स्वागत है l' 
+    },
+    mr: { 
+      title: 'नमस्कार', 
+      description: 'साइटवर आपले स्वागत आहे.' 
+    },
+    gu: { 
+      title: 'નમસ્તે', 
+      description: 'સાઇટ પર આપનું સ્વાગત છે l' 
+    },
+    te: { 
+      title: 'హలో', 
+      description: 'సైట్‌కి స్వాగతం.' 
+    },
+    fr: { 
+      title: 'Bonjour', 
+      description: 'bienvenue sur le site.' 
+    },
+    ur: { 
+      title: 'خوش آمدید', 
+      description: 'سائٹ پر خوش آمدید۔' 
+    }
+  };
+
+  const langSelect = document.getElementById('language-select');
+  const title = document.getElementById('title');
+  const description = document.getElementById('description');
+
+  langSelect.addEventListener('change', () => {
+    const lang = langSelect.value;
+    title.textContent = translations[lang].title;
+    description.textContent = translations[lang].description;
+  });
+
+  langSelect.dispatchEvent(new Event('change'));
+</script>
+<img id="image" src="images.jpg" alt="Image">
+<button id="next-btn" onclick="window.location.href='lr1/login.html'">Next ▶️</button>
+
+</div>
+</body>
+</html>

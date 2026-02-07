@@ -1,0 +1,270 @@
+body {
+  font-family: Arial, sans-serif;
+  background-image: url('pexels-photo-1137332.jpeg');
+  background-position: center;
+  text-align: center;
+  padding: 50px;
+}
+#navbar{
+    margin-top: 0%;
+    background-color: rgb(195, 235, 189);
+    padding: 10px;
+    display: inline-flex;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0px 4px 6px gray;
+    border-radius: 10px;
+    border-color: #881ae8;
+
+}
+#logo{
+    color: rgb(196, 79, 26);
+    font-size: 20px;
+
+}
+a{
+    margin-right: 25px;
+    text-decoration: none;
+}
+a:hover{
+    color: rgb(245, 11, 66);
+    text-decoration: underline;
+}
+button{
+    background-color: bisque;
+    border: 2px solid rgb(246, 150, 6);
+    border-radius: 12px;
+    border-style: thick;
+    width: 70px;
+    height: 25px;
+    font-size: 15px;
+    font-weight: light;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px gray;
+    margin: 10px;
+
+}
+button:hover{
+    background-color: rgb(238, 115, 7);
+    color: white;
+    border: 2px solid #a74306;
+}
+button:active{
+    box-shadow: none;
+    transform: translateY(2px);
+}
+input{
+  width: 175px;
+  height: 20px;
+  padding: 10px 20px;
+  border: 2px;
+  border-radius: 20px;
+  border-color: rgb(234, 60, 7);
+  background-color: #f2f2f2;
+  font-size: 16px;
+  outline:#26ab2d;
+  box-shadow: 0 0 10px rgba(2, 8, 0, 0.1);
+}
+.product{
+
+    background-color:rgb(242, 255, 240);
+    display: inline-block;
+    border: 2px solid rgba(120, 236, 112, 0.697);
+    width: 200px;
+    height: 400px;
+    margin:20px;
+    padding: 10px; 
+    box-shadow: 3px 3px 6px rgb(125, 189, 22);
+    border-radius: 8px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: lighter;
+    font-size: 15px;
+    margin-top: 20px;
+
+}
+.product img{
+    width: 150px;
+    height: 150px;
+    margin: 10px;
+    border-radius: 30px;
+}
+.price{
+    color: rgb(245, 125, 6);
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#box1{
+    position: relative;
+    left : 440px;
+    top : 185px;
+    display: inline-block;
+    align-items: right;
+    border: 4px solid rgb(249, 127, 5);
+    margin: 5px;
+    padding: 20px;
+    width: 30px;
+    height: 30px;
+   background-image: url("insta.jpg");
+    background-size: cover;
+    box-shadow: 5px 5px 10px rgb(241, 116, 6);
+    border-radius: 15px;
+    font-size: 0px;
+    font-display: swap;
+    font-style: italic;
+    font-family:serif; 
+    color: rgb(233, 72, 19);
+    font-weight: lighter;
+}
+#box1:hover{
+    background-color: hsl(27, 70%, 61%);
+    border: rgb(249, 104, 7);
+    cursor: all-scroll;
+}
+.report {
+    background-color: rgb(235, 244, 215);
+    display: flex; 
+    align-items: center;
+    border: 2px solid rgba(236, 176, 112, 0.697);
+    width: 650px;
+    height: 55px;
+    margin: 20px auto;
+    padding: 0 10px; 
+    box-shadow: 3px 3px 6px rgb(189, 108, 22);
+    border-radius: 40px;
+    font-family: Arial, sans-serif;
+}
+
+.soil {
+    cursor: pointer;
+    width: 40px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.details-container {
+    flex-grow: 1;
+}
+
+.soil-details {
+    width: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 15px;
+}
+
+.model-toggle {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 10px;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.model-toggle:hover {
+    background: #f0f0f0;
+}
+
+.send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #881ae8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+}
+
+.option {
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #f0f4ff;
+    border-color: #881ae8;
+}
+
+.option strong { display: block; }
+.option span { font-size: 12px; color: #666; }
+
+.close-btn {
+    margin-top: 10px;
+    border: none;
+    background: none;
+    color: #881ae8;
+    cursor: pointer;
+}
+.payment-card {
+    border-top: 5px solid #881ae8;
+    max-width: 350px;
+}
+
+.price-tag {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #333;
+}
+
+.pay-input {
+    width: 100%;
+    padding: 20px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Important for alignment */
+}
+
+.pay-confirm-btn {
+    width: 100%;
+    background-color: #881ae8;
+    color: white;
+    padding: 2px;
+    border: none;
+    border-radius: 25px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.pay-confirm-btn:hover {
+    background-color: #6819bd;
+}

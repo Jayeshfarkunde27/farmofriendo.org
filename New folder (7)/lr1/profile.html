@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Info - Farmfriend</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-image: url('gardent.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #d9f3c0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .profile-container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 380px;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            border-top: 12px solid #2e7d32;
+        }
+
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #a5d6a7, #2e7d32);
+            color: white;
+            font-size: 55px;
+            line-height: 110px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        h2 {
+            color: #1b5e20;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        .info-group {
+            text-align: left;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            border-radius: 12px;
+        }
+
+        .label {
+            color: #558b2f;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .value {
+            color: #263238;
+            font-size: 18px;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+
+        .logout-btn {
+            background: linear-gradient(to right, #ff9800, #f57c00);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(to right, #f57c00, #e65100);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6a1b9a;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-container">
+    <div class="profile-pic">👨‍🌾</div>
+    <h2>Account Details</h2>
+
+    <div class="info-group">
+        <div class="label">Farmer Name</div>
+        <div class="value" id="username-display">Loading...</div>
+    </div>
+
+    <div class="info-group">
+        <div class="label">Email Address</div>
+        <div class="value" id="email-display">Loading...</div>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Logout From Farm</button>
+    <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+</div>
+
+<script>
+    window.onload = function() {
+        const name = localStorage.getItem('loggedUser') || localStorage.getItem('username') || localStorage.getItem('Username') || "Farmer Guest";
+        const email = localStorage.getItem('loggedEmail') || localStorage.getItem('email') || "Not Registered";
+
+        document.getElementById('username-display').innerText = name;
+        document.getElementById('email-display').innerText = email;
+    };
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = 'logincheck.html';
+    }
+</script>
+
+</body>
+</html>

@@ -12,20 +12,40 @@
   <form id="farmer-form">
     <br>
     <label for="Username">Username:</label>
-    <input type="text" id="Username" Username=">username"><br>
+    <input type="text" id="Username"><br>
     <br>
     <label for="email">Email:</label>
     <input type="email" id="email" name="email"><br><br>
     <label for="password">Password:</label>
     <input type="password" id="password" name="password"><br><br>
-    <button id="next-btn" onclick="window.location.href='dashboard.html'">Next ▶️</button>
+    
+    <button type="button" id="next-btn" onclick="loginAndSave()">Next ▶️</button>
     
     <p id="message"></p>
   </form>
-  
 </div>
 
+<script>
+    function loginAndSave() {
+        // 1. Get the values from the inputs
+        const userValue = document.getElementById('Username').value;
+        const emailValue = document.getElementById('email').value;
 
+        // 2. Check if they are empty (Optional but recommended)
+        if (userValue === "" || emailValue === "") {
+            document.getElementById('message').innerText = "Please fill in all fields";
+            document.getElementById('message').style.color = "red";
+            return;
+        }
+
+        // 3. Save to LocalStorage
+        localStorage.setItem('Username', userValue);
+        localStorage.setItem('email', emailValue);
+
+        // 4. Redirect to Dashboard
+        window.location.href = 'dashboard.html';
+    }
+</script>
 
 </body>
 </html>

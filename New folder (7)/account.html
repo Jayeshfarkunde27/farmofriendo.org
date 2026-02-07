@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Profile</title>
+    <style>
+        /* CSS STYLES */
+        :root {
+            --bg-color: #131314;
+            --surface-color: #1e1f20;
+            --text-primary: #e3e3e3;
+            --text-secondary: #c4c7c5;
+            --accent-border: #444746;
+            --link-blue: #a8c7fa;
+        }
+
+        body {
+            background-color: #000;
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .account-card {
+            background-color: var(--bg-color);
+            width: 380px;
+            border-radius: 28px;
+            padding: 16px;
+            color: var(--text-primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 10px;
+            top: 0;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .email-display {
+            font-size: 14px;
+            margin-bottom: 24px;
+            color: var(--text-secondary);
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #7a5342; /* The brownish color from your image */
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        .user-greeting {
+            font-size: 24px;
+            margin: 0 0 16px 0;
+            font-weight: 400;
+        }
+
+        .manage-btn {
+            background: transparent;
+            border: 1px solid var(--accent-border);
+            color: var(--link-blue);
+            padding: 10px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .manage-btn:hover {
+            background-color: rgba(168, 199, 250, 0.05);
+        }
+
+        .menu-list {
+            margin-top: 20px;
+            background-color: var(--surface-color);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .menu-item {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 15px;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background-color: #333537;
+        }
+
+        .icon {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .upgrade-banner {
+            background-color: var(--surface-color);
+            padding: 20px;
+            border-radius: 24px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .upgrade-banner:hover {
+            background-color: #2a2b2c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="account-card">
+    <div class="header">
+        <span class="close-btn">×</span>
+        <div class="email-display" id="active-email">...</div>
+        
+        <div class="avatar-circle" id="user-initial">?</div>
+        
+        <h2 class="user-greeting" id="greeting-name">Hi, User!</h2>
+        
+        <button class="manage-btn">Manage your Account</button>
+    </div>
+
+    <div class="upgrade-banner">
+        <span class="icon">✦</span> Upgrade to Premium AI
+    </div>
+
+    <div class="menu-list">
+        <div class="menu-item">
+            <span class="icon">🕒</span> Gemini Apps activity
+        </div>
+        <div class="menu-item">
+            <span class="icon">👤</span> Instructions for Gemini
+        </div>
+        <div class="menu-item">
+            <span class="icon">🧩</span> Connected apps
+        </div>
+        <div class="menu-item">
+            <span class="icon">🛡️</span> Privacy Help Hub
+        </div>
+    </div>
+</div>
+
+<script>
+    /* JAVASCRIPT LOGIC */
+    // This represents the user currently logged into your system
+    const currentUser = {
+        email: "yogeshdg5515@gmail.com",
+        name: "Yogesh"
+    };
+
+    function loadUser() {
+        // Find elements
+        const emailDiv = document.getElementById('active-email');
+        const nameHeading = document.getElementById('greeting-name');
+        const initialDiv = document.getElementById('user-initial');
+
+        // Inject data
+        if (currentUser) {
+            emailDiv.textContent = currentUser.email;
+            nameHeading.textContent = `Hi, ${currentUser.name}!`;
+            initialDiv.textContent = currentUser.name.charAt(0).toUpperCase();
+        }
+    }
+
+    // Initialize on load
+    window.onload = loadUser;
+</script>
+
+</body>
+</html>

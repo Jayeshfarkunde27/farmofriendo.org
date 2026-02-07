@@ -3,30 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login/Registration</title>
+    <title>Farmer Registration/Login</title>
     <link rel="stylesheet" href="style2.css">
 </head>
 <body>
    <div class="back">
     <button id="next-btn" onclick="window.location.href='logincheck.html'">Already exist ? </button>
-  <h1 id="reg-title">Farmer Registration/Login</h1>
-  <form id="farmer-form">
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name"><br><br>
-    <label for="phone">Phone:</label>
-    <input type="text" id="phone" name="phone"><br><br>
-    <label for="farm-area">Farm Area:</label>
-    <input type="text" id="farm-area" name="farm-area"><br><br>
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email"><br><br>
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password"><br><br>
-    <button id="submit-btn" onclick="window.location.href='lr1/dashboard.html'">Submit</button>
-    <p id="message"></p>
-  </form>
+    <h1 id="reg-title">Farmer Registration/Login</h1>
+    
+    <form id="farmer-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+        
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone"><br><br>
+        
+        <label for="farm-area">Farm Area:</label>
+        <input type="text" id="farm-area" name="farm-area"><br><br>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"><br><br>
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password"><br><br>
+        
+        <button type="button" id="submit-btn" onclick="handleRegistration()">Submit</button>
+        
+        <p id="message"></p>
+    </form>
 </div>
 
+<script>
+    function handleRegistration() {
+        const nameValue = document.getElementById('name').value;
+        const emailValue = document.getElementById('email').value;
 
+        if (nameValue.trim() === "" || emailValue.trim() === "") {
+            const msg = document.getElementById('message');
+            msg.innerText = "Please fill in Name and Email!";
+            msg.style.color = "red";
+            return;
+        }
+
+        localStorage.setItem('Username', nameValue);
+        localStorage.setItem('email', emailValue);
+
+        window.location.href = 'dashboard.html';
+    }
+</script>
 
 </body>
 </html>
